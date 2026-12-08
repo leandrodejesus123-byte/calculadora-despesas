@@ -1,0 +1,44 @@
+
+name: Gerar APK Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ principal ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Configurar Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Extrair projeto ZIP
+        run: |
+          mkdir -p /tmp/projeto
+          unzip -q CalculadoraDespesas_GitHub.zip -d /tmp/projeto
+          cp -a /tmp/projeto/CalculadoraDespesasAndroid/. .
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Gerar APK
+        run: gradle assembleDebug
+
+      - name: Disponibilizar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Calculadora-de-Despesas-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          
