@@ -26,8 +26,7 @@ jobs:
         run: |
           mkdir -p /tmp/projeto
           unzip -q CalculadoraDespesas_GitHub.zip -d /tmp/projeto
-          cp -a /tmp/projeto/CalculadoraDespesasAndroid/. .
-
+          cp -a /tmp/projeto/. .
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
