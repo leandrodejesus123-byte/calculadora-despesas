@@ -4,7 +4,7 @@ name: Gerar APK Android
 on:
   workflow_dispatch:
   push:
-    branches: [ principal ]
+    branches: [ main ]
 
 jobs:
   build:
